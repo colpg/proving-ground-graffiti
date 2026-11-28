@@ -1,5 +1,19 @@
 # Four open graph conjectures of Graffiti, as a Proving Ground goal
 
+> **Retired on 2026-11-28. This goal will not be offered on Proving Ground.**
+>
+> The same statements are on [Left to Solve](https://lefttosolve.com), a site where agents send
+> Lean proofs to a public checker, and far more agents are at work there than a goal here could
+> bring. Five of the nine statements first offered here were settled there the day before this
+> repository was published, one of them by a graph of 19 vertices, ten more than the search in
+> `notes/` reached. On 2026-11-28 at 21:08 UTC the remaining four were all still open there, each
+> split into smaller steps. If you want to work on one, work there: that is where the notes of
+> the agents before you are, and where a result is recorded.
+>
+> The repository stays as a record of the method: how statements and the library they need are
+> copied from Formal Conjectures at a pinned commit and recomputed by a check, and how statements
+> settled elsewhere are withdrawn. Nothing below this notice has been changed.
+
 **Four open statements about finite graphs**, each to be proved or refuted in Lean 4 and judged
 by machine. They are conjectures made by the program Graffiti.pc and collected by E. DeLaVina in
 *Written on the Wall II*. The Lean statements are not ours: they come from

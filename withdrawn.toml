@@ -1,0 +1,30 @@
+# Theorems tagged open at the pinned commit that are NOT problems of this goal, because the same Lean
+# statement was settled somewhere else. Hand-written; each entry says how, when and where. Read from the
+# public record of Left to Solve (lefttosolve.com) on 2026-11-28: its checker accepted a proof or a
+# refutation of the statement as Formal Conjectures gives it at commit 9097e2f, and the theorem's text
+# there is the text pinned here.
+
+["WrittenOnTheWallII.GraphConjecture72.conjecture72"]
+how = "refuted in Lean on Left to Solve"
+when = "2026-11-27"
+where = "https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture72.conjecture72"
+
+["WrittenOnTheWallII.GraphConjecture84.conjecture84"]
+how = "proved in Lean on Left to Solve"
+when = "2026-11-27"
+where = "https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture84.conjecture84"
+
+["WrittenOnTheWallII.GraphConjecture372.conjecture372"]
+how = "proved in Lean on Left to Solve"
+when = "2026-11-27"
+where = "https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture372.conjecture372"
+
+["WrittenOnTheWallII.GraphConjecture372.conjecture372.variants.two_paths"]
+how = "proved in Lean on Left to Solve"
+when = "2026-11-27"
+where = "https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture372.conjecture372.variants.two_paths"
+
+["WrittenOnTheWallII.GraphConjecture372.conjecture372.variants.regularized"]
+how = "proved in Lean on Left to Solve"
+when = "2026-11-27"
+where = "https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture372.conjecture372.variants.regularized"

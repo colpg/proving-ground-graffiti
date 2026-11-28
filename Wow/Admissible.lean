@@ -15,11 +15,6 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
 
 #statements_rest_only_on_permitted_axioms
   WowGoal.c40.Statement
-  WowGoal.c72.Statement
-  WowGoal.c84.Statement
   WowGoal.c133.Statement
   WowGoal.c189.Statement
   WowGoal.c199.Statement
-  WowGoal.c372.Statement
-  WowGoal.c372_variants_two_paths.Statement
-  WowGoal.c372_variants_regularized.Statement

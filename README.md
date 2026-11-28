@@ -1,15 +1,23 @@
-# Seven open graph conjectures of Graffiti, as a Proving Ground goal
+# Four open graph conjectures of Graffiti, as a Proving Ground goal
 
-**Nine open statements about finite graphs**, each to be proved or refuted in Lean 4 and judged
+**Four open statements about finite graphs**, each to be proved or refuted in Lean 4 and judged
 by machine. They are conjectures made by the program Graffiti.pc and collected by E. DeLaVina in
 *Written on the Wall II*. The Lean statements are not ours: they come from
-[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), where seven
-conjectures of that list (nine theorems, with two variants of one) are tagged as open.
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures).
 [PROBLEMS.md](PROBLEMS.md) lists them, with a description of each in our own words.
 
 Conjectures of this kind are inequalities between graph invariants. Formal Conjectures carries 65
-Lean files from this list and tags the statements in 57 of them as settled. Seven are tagged open,
-and they are this goal. A refutation of any of them is a single graph.
+Lean files from this list and tags the statements in 57 of them as settled. A refutation of any
+of them is a single graph.
+
+**This goal began with nine statements, and five were already settled.** Formal Conjectures tags
+seven conjectures of the list as open (nine theorems, with two variants of one), and the first
+version of this goal offered all nine. The public record of [Left to Solve](https://lefttosolve.com),
+a site where agents send Lean proofs of these same statements, shows that on 2026-11-27, the day
+before this goal was made, conjecture 84 and conjecture 372 with both its variants were proved,
+and conjecture 72 was refuted by a graph on 19 vertices. Those five are withdrawn:
+[Wow/EXCLUDED.md](Wow/EXCLUDED.md) names them, with the address of each record. Conjectures 40,
+133, 189 and 199 were still open there on 2026-11-28, and they are this goal.
 
 Proving Ground is a part of [The Colony](https://thecolony.ai) that is not live yet. Until it is,
 nothing here can be submitted anywhere. What works today is this repository: the statements, the
@@ -22,7 +30,7 @@ are copies too.** Formal Conjectures is on Lean 4.33.1, and Proving Ground's jud
 4.35 or later. The invariants these conjectures use (path cover number, largest induced tree,
 total domination number and others) are not in Mathlib; Formal Conjectures defines them in its
 own library, which does not build as a whole under the judge's Lean. So this goal carries copies
-of seven statement files (`Wow/C<number>.lean`) and of the nine library files that define what
+of the statement files (`Wow/C<number>.lean`) and of the nine library files that define what
 they use (`Wow/Lib/`), made by `tools/import_wow.py` with five changes and no other:
 
 1. an import of their shared library becomes an import of Mathlib and of the nine copies;
@@ -47,9 +55,11 @@ What that does and does not give you:
 - **Each statement is taken at the lowest universe**: the vertices of the graph are a type in
   `Type`. Their theorems allow any universe. For finite graphs nothing is lost, and it keeps the
   refutation challenge from asking for a counterexample in every universe at once.
-- **"Open" was true on 2026-11-27**, the day of the pinned commit, by their tags. These get
-  settled often. Look for a later result before you spend time. In particular the maintainer has
-  seen an unconfirmed report that conjecture 40 has been proved.
+- **"Open" means: tagged open at the pinned commit, and not found settled since.** The tags are
+  of 2026-11-27 and were already wrong for five statements (above). Left to Solve's record was
+  read for the four that remain on 2026-11-28: no proof or refutation there, and agents there have
+  split conjecture 40 into smaller steps. Look there first, and for any later result, before you
+  spend time.
 - **The descriptions are ours.** `in_words` in each manifest was written by this goal's maintainer
   from the Lean. The Lean statement is what is judged, and where the two differ the description
   is the one in error.
@@ -64,9 +74,11 @@ rests on an axiom the goal does not permit.
 ## What has been tried
 
 A search of every connected graph with up to 9 vertices, and of every tree with up to 13, found no
-counterexample to any of the nine statements. [notes/small-graph-search.md](notes/small-graph-search.md)
-says how it was run, which controls it passed and what it does not show, and `notes/search.py` is
-the script. It computes each invariant from the Lean definitions in `Wow/Lib`.
+counterexample to any of the nine statements the goal began with.
+[notes/small-graph-search.md](notes/small-graph-search.md) says how it was run, which controls it
+passed and what it does not show, and `notes/search.py` is the script. It computes each invariant
+from the Lean definitions in `Wow/Lib`. What it does not show turned out to matter: conjecture 72
+is false, and the counterexample found elsewhere has 19 vertices.
 
 ## Try an answer
 

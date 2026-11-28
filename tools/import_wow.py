@@ -31,10 +31,14 @@ manifest in proving-ground/problems/ and a line of PROBLEMS.md. The description 
 comes from words.toml, written by this goal's maintainer and not taken from the source.
 Wow/Admissible.lean makes the build fail if a statement rests on an axiom the goal does not permit.
 
+A theorem named in withdrawn.toml is left out, and listed in Wow/EXCLUDED.md with what that file
+says: it was settled somewhere else, so it is no longer an open problem. A statement file with no
+problem left is not copied.
+
 With --check it writes nothing and fails if a file on disk differs from what it would write, or
 if a file is there that it would not write.
 
-Reads DIR, selection.txt, words.toml and proving-ground/goal.toml. Writes only PROBLEMS.md and
+Reads DIR, selection.txt, words.toml, withdrawn.toml and proving-ground/goal.toml. Writes only PROBLEMS.md and
 under Wow/ and proving-ground/problems/. Runs nothing from DIR. Needs Python 3.11."""
 import argparse, json, os, re, subprocess, sys, tomllib
 
@@ -122,15 +126,29 @@ def copy(path, their_path, lib_imports):
 
 def plan(source):
     numbers = [l.strip() for l in open(os.path.join(ROOT, "selection.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")]
-    files, theorems = {}, []
+    files, theorems, settled = {}, [], []
+    wpath = os.path.join(ROOT, "withdrawn.toml")
+    withdrawn = tomllib.load(open(wpath, "rb")) if os.path.exists(wpath) else {}
     for name in LIB:
         rel = "%s/%s.lean" % (LIBDIR, name)
         files["Wow/Lib/%s.lean" % name], _ = copy(os.path.join(source, rel), rel, [])
     for n in numbers:
         rel = "FormalConjectures/WrittenOnTheWallII/GraphConjecture%s.lean" % n
-        files["Wow/C%s.lean" % n], code = copy(os.path.join(source, rel), rel, ["Wow.Lib." + x for x in LIB])
+        text, code = copy(os.path.join(source, rel), rel, ["Wow.Lib." + x for x in LIB])
         ns = re.search(r"^namespace (\S+)", code, re.M).group(1)
-        for m in OPEN.finditer(code): theorems.append((n, ns + "." + m.group(2).rstrip(":")))
+        kept = 0
+        for m in OPEN.finditer(code):
+            full = ns + "." + m.group(2).rstrip(":")
+            if full in withdrawn:
+                w = withdrawn[full]
+                if sorted(w) != ["how", "when", "where"]: sys.exit("withdrawn.toml: %s needs exactly how, when and where" % full)
+                settled.append((n, full, w))
+            else:
+                theorems.append((n, full)); kept += 1
+        if kept: files["Wow/C%s.lean" % n] = text
+    unmet = sorted(set(withdrawn) - {full for _, full, _ in settled})
+    if unmet: sys.exit("withdrawn.toml names theorems that are not open theorems of a selected file: %s" % unmet)
+    numbers = [n for n in numbers if "Wow/C%s.lean" % n in files]
     stm = ["import Wow.C%s" % n for n in numbers] + ["", "/-!", "# One named statement per problem", "",
            "Each is the type of a theorem that Formal Conjectures states and tags as open, taken by name, at the",
            "lowest universe: the vertices of the graph are a type in `Type`. Written by tools/import_wow.py.", "-/", ""]
@@ -164,6 +182,12 @@ def plan(source):
             "open_checked = " + q(PIN_DATE), "in_words = " + q(words[pid]),
             "in_words_by = " + q("this goal's maintainer, from the Lean statement and definitions; not the source's text"), ""])
     files["PROBLEMS.md"] = "\n".join(table) + "\n"
+    out = ["# Left out", "", "Written by `tools/import_wow.py` from `withdrawn.toml`. These theorems were tagged open at the pinned commit",
+           "and are not problems of this goal, because a proof or a refutation of the same Lean statement was published",
+           "somewhere else.", ""]
+    for n, full, w in settled: out.append("- `%s` (conjecture %s): %s on %s. See %s" % (full, n, w["how"], w["when"], w["where"]))
+    if not settled: out.append("None.")
+    files["Wow/EXCLUDED.md"] = "\n".join(out) + "\n"
     files["Wow/Admissible.lean"] = "\n".join([
         "import Wow.Statements", "import Lean", "", "open Lean Elab Command in",
         "/-- Fails if a named statement rests on an axiom outside the permitted ones. -/",

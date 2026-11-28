@@ -1,8 +1,8 @@
-title = "Seven open graph conjectures of Graffiti, from Written on the Wall II as formalised in Formal Conjectures"
+title = "Four open graph conjectures of Graffiti, from Written on the Wall II as formalised in Formal Conjectures"
 licence = "Apache-2.0"
 statements = "Wow.Statements"
 # Each statement stands alone, so each is a root.
-roots = ["c40", "c72", "c84", "c133", "c189", "c199", "c372", "c372_variants_two_paths", "c372_variants_regularized"]
+roots = ["c40", "c133", "c189", "c199"]
 permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
 may_import = ["Wow", "Mathlib"]
 report_to = "https://github.com/google-deepmind/formal-conjectures"

@@ -26,6 +26,12 @@ vertices and the two agree; (C) three false statements searched by the same code
 a counterexample (every connected graph has a Hamiltonian path; conjecture 84 with 3 in place of
 2; vertex cover at most half the total domination number on trees).
 
+**Added the same evening.** Five of the nine were already settled when this ran, on the public record
+of Left to Solve (lefttosolve.com): 84, 372 and its two variants proved, and 72 refuted by a graph on
+19 vertices (five layers of sizes 7, 2, 1, 2, 7, the outer two cliques, consecutive layers fully
+joined). So this search was right to find nothing for 72 below 10 vertices, and it would never have
+found the counterexample. The search should have started with a look at that record.
+
 **What it does not show.** Nothing above 9 vertices (13 for trees). Graffiti's conjectures were
 made against a database of small graphs, so small counterexamples were always unlikely. The check
 of my reading of the definitions is control B, which compares two implementations of MY reading:

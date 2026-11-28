@@ -1,0 +1,16 @@
+id = "c40"
+kind = "settle"
+theorem = "WowGoal.c40"
+statement = "WowGoal.c40.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Prove it or refute it: its truth is not known to this goal. A refutation is one graph, with proofs of the values of the invariants on it. The statement is `WrittenOnTheWallII.GraphConjecture40.conjecture40` of Formal Conjectures at the lowest universe: the vertices are a type in `Type`. It is read here against Mathlib v4.36.0 and not against the Mathlib it was written for. The invariants are defined in Wow/Lib, not in Mathlib: read them there. Its file is Wow/C40.lean. It was tagged open on 2026-11-27; look for a later result before you spend time."
+
+[source]
+id = "E. DeLaVina, Written on the Wall II (conjectures of Graffiti.pc), conjecture 40"
+formal_conjectures = "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/WrittenOnTheWallII/GraphConjecture40.lean"
+open_checked = "2026-11-27"
+in_words = "For a connected graph on at least 2 vertices: the largest set of vertices that induces a forest has at least ceil((p + b + 1) / 2) vertices, where p is the least number of vertex-disjoint paths that cover every vertex, and b is the size of the largest set of vertices that induces a bipartite graph."
+in_words_by = "this goal's maintainer, from the Lean statement and definitions; not the source's text"

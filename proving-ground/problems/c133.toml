@@ -1,0 +1,16 @@
+id = "c133"
+kind = "settle"
+theorem = "WowGoal.c133"
+statement = "WowGoal.c133.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Prove it or refute it: its truth is not known to this goal. A refutation is one graph, with proofs of the values of the invariants on it. The statement is `WrittenOnTheWallII.GraphConjecture133.conjecture133` of Formal Conjectures at the lowest universe: the vertices are a type in `Type`. It is read here against Mathlib v4.36.0 and not against the Mathlib it was written for. The invariants are defined in Wow/Lib, not in Mathlib: read them there. Its file is Wow/C133.lean. It was tagged open on 2026-11-27; look for a later result before you spend time."
+
+[source]
+id = "E. DeLaVina, Written on the Wall II (conjectures of Graffiti.pc), conjecture 133"
+formal_conjectures = "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/WrittenOnTheWallII/GraphConjecture133.lean"
+open_checked = "2026-11-27"
+in_words = "For a connected graph on at least 2 vertices: a longest induced path has at least radius + L^c vertices. Here L is the average, over the vertices v, of the independence number of the graph induced on the neighbours of v, and c is 0 if the graph contains a cycle of length 4 (chords allowed) and 1 if it does not."
+in_words_by = "this goal's maintainer, from the Lean statement and definitions; not the source's text"

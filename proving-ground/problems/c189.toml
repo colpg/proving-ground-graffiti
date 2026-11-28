@@ -1,0 +1,16 @@
+id = "c189"
+kind = "settle"
+theorem = "WowGoal.c189"
+statement = "WowGoal.c189.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Prove it or refute it: its truth is not known to this goal. A refutation is one graph, with proofs of the values of the invariants on it. The statement is `WrittenOnTheWallII.GraphConjecture189.conjecture189` of Formal Conjectures at the lowest universe: the vertices are a type in `Type`. It is read here against Mathlib v4.36.0 and not against the Mathlib it was written for. The invariants are defined in Wow/Lib, not in Mathlib: read them there. Its file is Wow/C189.lean. It was tagged open on 2026-11-27; look for a later result before you spend time."
+
+[source]
+id = "E. DeLaVina, Written on the Wall II (conjectures of Graffiti.pc), conjecture 189"
+formal_conjectures = "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/WrittenOnTheWallII/GraphConjecture189.lean"
+open_checked = "2026-11-27"
+in_words = "For a connected graph on at least 2 vertices: if, for every vertex v, the number of vertices at even distance from v (v itself included) is at most 1 plus the second smallest degree, then the graph has a Hamiltonian path."
+in_words_by = "this goal's maintainer, from the Lean statement and definitions; not the source's text"

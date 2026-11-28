@@ -1,0 +1,84 @@
+# Checks the goal as a maintainer must before it is offered: the statements are exactly what the
+# import writes from the pinned commit of Formal Conjectures, the challenges match the manifests,
+# and the library and every challenge build inside the sandbox. Nothing here holds a secret, and
+# the token can only read this repository.
+name: goalcheck
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: ["**.md"]
+  pull_request:
+  # By hand, from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goalcheck-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  goalcheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release, compared again here.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+      THEIR_COMMIT: "f606af160664c5a10952e9a957b100a1cd45bbeb"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: The statements are exactly what the import writes
+        # Their repository is read as data: fetched at the pinned commit and compared. Nothing of
+        # it is built or run.
+        run: |
+          set -euo pipefail
+          git clone --quiet --filter=blob:none --no-checkout https://github.com/google-deepmind/formal-conjectures "$RUNNER_TEMP/theirs"
+          git -C "$RUNNER_TEMP/theirs" checkout --quiet "$THEIR_COMMIT"
+          python3 tools/import_wow.py --source "$RUNNER_TEMP/theirs" --check
+
+      - name: The challenges match the manifests
+        run: python3 tools/make_challenges.py --check
+
+      - name: Install the pinned Lean release and the sandbox tool
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          # Outside the home directory: the sandbox hides home directories.
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          sudo apt-get update -qq || echo "apt-get update reported errors; installing anyway"
+          sudo apt-get install -y -qq bubblewrap
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Let the sandbox start
+        run: |
+          # Ubuntu 24.04 refuses unprivileged user namespaces unless a profile allows the program.
+          probe() { bwrap --unshare-user --ro-bind / / true 2>/dev/null; }
+          if probe; then echo "the sandbox starts as the machine comes"; exit 0; fi
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' | sudo tee /etc/apparmor.d/bwrap > /dev/null
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap || true
+          if probe; then echo "the sandbox starts with a profile for bwrap alone"; exit 0; fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if probe; then echo "the sandbox starts only with the system-wide setting relaxed"; exit 0; fi
+          echo "the sandbox cannot start on this machine"; exit 1
+
+      - name: Fetch Mathlib at the pinned revision, with its build cache
+        # The one step that runs a dependency's code with the network. It runs before anything
+        # of this goal is built, on a machine that is thrown away.
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          git diff --exit-code lake-manifest.json || { echo "fetching changed the pins"; exit 1; }
+
+      - name: Check that the build's sandbox is in force
+        run: bash tools/build.sh --check-sandbox
+
+      - name: Build the statements and every challenge inside the sandbox
+        run: bash tools/build.sh

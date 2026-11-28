@@ -1,0 +1,25 @@
+name = "wow_goal"
+# A bare `lake build` builds only the statements. Answers are built by tools/build.sh, inside a
+# sandbox, because an answer can run code while it builds.
+defaultTargets = ["Wow"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# The statements and the definitions they use: copies of files of Formal Conjectures, made by
+# tools/import_wow.py. The two options are those of their lakefile that change what a file means.
+[[lean_lib]]
+name = "Wow"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+# Every file in Problems/ is a module of its own; there is no root module.
+[[lean_lib]]
+name = "Problems"
+globs = ["Problems.+"]
+
+# Every file in Proofs/ is a module of its own; there is no root module.
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]

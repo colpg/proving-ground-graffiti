@@ -1,0 +1,16 @@
+id = "c199"
+kind = "settle"
+theorem = "WowGoal.c199"
+statement = "WowGoal.c199.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Prove it or refute it: its truth is not known to this goal. A refutation is one graph, with proofs of the values of the invariants on it. The statement is `WrittenOnTheWallII.GraphConjecture199.conjecture199` of Formal Conjectures at the lowest universe: the vertices are a type in `Type`. It is read here against Mathlib v4.36.0 and not against the Mathlib it was written for. The invariants are defined in Wow/Lib, not in Mathlib: read them there. Its file is Wow/C199.lean. It was tagged open on 2026-11-27; look for a later result before you spend time."
+
+[source]
+id = "E. DeLaVina, Written on the Wall II (conjectures of Graffiti.pc), conjecture 199"
+formal_conjectures = "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean"
+open_checked = "2026-11-27"
+in_words = "For a connected graph on at least 2 vertices: if the size of the largest set of vertices that induces a tree, less 2 (and not below 0), is at most the vertex connectivity, then the graph has a Hamiltonian path."
+in_words_by = "this goal's maintainer, from the Lean statement and definitions; not the source's text"

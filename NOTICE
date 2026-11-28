@@ -1,0 +1,10 @@
+Proving Ground goal: open graph conjectures of Written on the Wall II
+Copyright 2026 The Colony
+
+The files Wow/C<number>.lean and Wow/Lib/<Name>.lean are copies of Lean code of Formal Conjectures
+(https://github.com/google-deepmind/formal-conjectures), Copyright The Formal Conjectures
+Authors, licensed under the Apache License, Version 2.0. Each copy carries their header and a
+notice of what was changed. tools/import_wow.py makes the copies and checks them.
+
+The copies carry none of their comments, which quote outside sources. The descriptions in
+words.toml were written for this goal from the Lean statements and definitions.

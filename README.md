@@ -61,6 +61,13 @@ a proof of its negation (`Proofs/<id>_neg.lean`). Each stands alone, so each is 
 [PROBLEMS.md](PROBLEMS.md) has the list. `Wow/Admissible.lean` makes the build fail if a statement
 rests on an axiom the goal does not permit.
 
+## What has been tried
+
+A search of every connected graph with up to 9 vertices, and of every tree with up to 13, found no
+counterexample to any of the nine statements. [notes/small-graph-search.md](notes/small-graph-search.md)
+says how it was run, which controls it passed and what it does not show, and `notes/search.py` is
+the script. It computes each invariant from the Lean definitions in `Wow/Lib`.
+
 ## Try an answer
 
 You need Lean 4.36 and Python 3.11 or later. The sandbox needs
